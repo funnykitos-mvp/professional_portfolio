@@ -16,7 +16,7 @@ const translations = {
     heroEyebrow: "Product Management Mentoring",
     heroTitle: "I help Product Managers make better decisions, communicate clearly, and grow faster",
     heroHeadline: "Become a stronger Product Manager with better judgment, clearer thinking, and more confidence in strategy, experimentation, and stakeholder management.",
-    heroText: "I combine 12 years of product leadership experience with a formal background in Education to help PMs grow through structured mentoring, practical feedback, and real-world product thinking.",
+    heroText: "I combine more than 12 years of product leadership experience with a formal background in Education to help PMs grow through structured mentoring, practical feedback, and real-world product thinking.",
     heroPrimaryCta: "Book a mentoring conversation",
     heroSecondaryCta: "Explore mentoring topics",
     heroPoint1: "1:1 mentoring for aspiring, junior, mid-level, and senior PMs",
@@ -34,7 +34,7 @@ const translations = {
 
     aboutLabel: "About",
     aboutTitle: "Product leadership experience combined with a real teaching foundation",
-    aboutP1: "I am a product leader, mentor, and educator with 12 years of experience working across payments, risk, platform strategy, and AI-driven decision systems.",
+    aboutP1: "I am a product leader, mentor, and educator with more than 12 years of experience working across payments, risk, platform strategy, and AI-driven decision systems.",
     aboutP2: "My mentoring is built for Product Managers who want to think more clearly, make better decisions, communicate with more confidence, and grow faster in their careers.",
     aboutP3: "What makes my approach different is that I bring both real-world product leadership and a formal academic background in Education. I hold bachelor’s degrees in History and Education, which gives me a strong foundation in how people learn, develop, and build practical skills over time.",
 
@@ -324,7 +324,7 @@ const translations = {
     prob1Title: "“Não me sinto seguro nas minhas decisões de produto.”",
     prob1Text: "Trabalhamos pensamento estruturado, priorização e qualidade de decisão para que você escolha com mais critério e confiança.",
     prob2Title: "“Tenho dificuldade para influenciar stakeholders.”",
-    prob2Text: "Evoluimos a forma como você comunica prioridades, trade-offs e o raciocínio estratégico por trás de cada proposta.",
+    prob2Text: "Evoluímos a forma como você comunica prioridades, trade-offs e o raciocínio estratégico por trás de cada proposta.",
     prob3Title: "“Não sei definir as métricas certas.”",
     prob3Text: "Construímos estruturas de KPIs e métricas que gerem sinal útil e sustentem melhores decisões de produto.",
     prob4Title: "“Não sei estruturar experimentos com clareza.”",
@@ -361,6 +361,23 @@ const translations = {
   }
 };
 
+// Storage access can throw when the browser blocks it (e.g. strict privacy settings).
+function readSavedLanguage() {
+  try {
+    return localStorage.getItem("siteLanguage");
+  } catch {
+    return null;
+  }
+}
+
+function saveLanguage(lang) {
+  try {
+    localStorage.setItem("siteLanguage", lang);
+  } catch {
+    // The choice still applies to this visit; it just isn't remembered.
+  }
+}
+
 function applyLanguage(lang) {
   const selected = translations[lang] || translations.en;
   document.documentElement.lang = lang;
@@ -374,11 +391,11 @@ function applyLanguage(lang) {
   }
 
   document.title = PAGE_TITLES[lang] || PAGE_TITLES.en;
-  localStorage.setItem("siteLanguage", lang);
+  saveLanguage(lang);
 }
 
 const languageSelect = document.getElementById("languageSelect");
-const savedLanguage = localStorage.getItem("siteLanguage") || "en";
+const savedLanguage = readSavedLanguage() || "en";
 
 if (languageSelect) {
   languageSelect.value = savedLanguage;
