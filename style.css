@@ -410,6 +410,8 @@ a {
 .contact-link span {
   color: var(--dark-1);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .faq-list {
