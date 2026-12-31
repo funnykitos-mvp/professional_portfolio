@@ -15,5 +15,5 @@ Standard scripts are in `package.json`: `npm run dev`, `npm run lint`, `npm run 
 ### Dev server gotchas
 
 - `vite.config.js` sets `base: '/professional_portfolio/'` for local dev. Local URLs must include that path, e.g. `http://localhost:5173/professional_portfolio/`. This has no effect on production (see Deployment above).
-- Core UI interactions to smoke-test: language switcher (`#languageSelect` → EN/ES/PT via `script.js` i18n) and contact CTAs (`#contact`, `mailto:funnykitos@gmail.com`).
+- Core UI interactions to smoke-test: language switcher (`#languageSelect` → EN/ES/PT via `script.js` i18n) and contact CTAs (`#contact`, `mailto:contact@marcosportella.com`).
 - No backend, database, Docker, or secrets are required for local development.
