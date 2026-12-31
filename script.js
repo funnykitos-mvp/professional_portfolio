@@ -132,7 +132,7 @@ const translations = {
     heroEyebrow: "Mentoring en Product Management",
     heroTitle: "Ayudo a Product Managers a decidir con más criterio, comunicar con impacto y acelerar su desarrollo profesional",
     heroHeadline: "Refuerza tu perfil como Product Manager: mejor juicio de producto, mayor claridad estratégica y más seguridad al gestionar stakeholders, experimentación y métricas.",
-    heroText: "Aporto más de 12 años de liderazgo de producto y una formación académica en Educación para impulsar a PMs mediante mentoring estructurado, feedback accionable y pensamiento de producto aplicado al negocio.",
+    heroText: "Aporto 12 años de liderazgo de producto y una formación académica en Educación para impulsar a PMs mediante mentoring estructurado, feedback accionable y pensamiento de producto aplicado al negocio.",
     heroPrimaryCta: "Reservar una sesión de mentoring",
     heroSecondaryCta: "Ver áreas de acompañamiento",
     heroPoint1: "Mentoring 1:1 para PMs aspirantes, júnior, intermedios y sénior",
@@ -150,7 +150,7 @@ const translations = {
 
     aboutLabel: "Sobre mí",
     aboutTitle: "Liderazgo de producto con base formativa sólida",
-    aboutP1: "Soy líder de producto, mentor y formador, con más de 12 años de experiencia en payments, risk, estrategia de plataforma y sistemas de decisión impulsados por IA.",
+    aboutP1: "Soy líder de producto, mentor y formador, con 12 años de experiencia en payments, risk, estrategia de plataforma y sistemas de decisión impulsados por IA.",
     aboutP2: "Mi mentoring está pensado para Product Managers que buscan mayor claridad, mejores decisiones, comunicación más sólida y un avance profesional más consistente.",
     aboutP3: "Mi diferencial es combinar liderazgo de producto en entornos reales con formación académica en Educación. Cuento con licenciaturas en Historia y Educación, lo que me permite diseñar un acompañamiento orientado a cómo las personas aprenden, consolidan criterio y desarrollan competencias aplicables.",
 
@@ -248,7 +248,7 @@ const translations = {
     heroEyebrow: "Mentoria em Product Management",
     heroTitle: "Ajudo Product Managers a decidir com mais critério, comunicar com impacto e acelerar a carreira",
     heroHeadline: "Evolua como Product Manager com melhor senso crítico, mais clareza estratégica e mais segurança em stakeholders, experimentação e métricas.",
-    heroText: "Reúno mais de 12 anos de liderança de produto com formação acadêmica em Educação para apoiar PMs com mentoria estruturada, feedback aplicável e pensamento de produto orientado a negócio.",
+    heroText: "Reúno 12 anos de liderança de produto com formação acadêmica em Educação para apoiar PMs com mentoria estruturada, feedback aplicável e pensamento de produto orientado a negócio.",
     heroPrimaryCta: "Agendar uma conversa de mentoria",
     heroSecondaryCta: "Ver frentes de atuação",
     heroPoint1: "Mentoria 1:1 para PMs aspirantes, júnior, pleno e sênior",
@@ -266,7 +266,7 @@ const translations = {
 
     aboutLabel: "Sobre mim",
     aboutTitle: "Liderança de produto com base formativa consistente",
-    aboutP1: "Sou líder de produto, mentor e educador, com mais de 12 anos de experiência em payments, risk, estratégia de plataforma e sistemas de decisão orientados por IA.",
+    aboutP1: "Sou líder de produto, mentor e educador, com 12 anos de experiência em payments, risk, estratégia de plataforma e sistemas de decisão orientados por IA.",
     aboutP2: "Minha mentoria é voltada a Product Managers que querem mais clareza, decisões melhores, comunicação mais sólida e avanço de carreira com mais consistência.",
     aboutP3: "Meu diferencial é unir liderança de produto em contextos reais com formação acadêmica em Educação. Tenho bacharelado em História e em Educação, o que me permite estruturar um acompanhamento alinhado a como as pessoas aprendem, consolidam critério e desenvolvem competências práticas.",
 
@@ -324,7 +324,7 @@ const translations = {
     prob1Title: "“Não me sinto seguro nas minhas decisões de produto.”",
     prob1Text: "Trabalhamos pensamento estruturado, priorização e qualidade de decisão para que você escolha com mais critério e confiança.",
     prob2Title: "“Tenho dificuldade para influenciar stakeholders.”",
-    prob2Text: "Evoluimos a forma como você comunica prioridades, trade-offs e o raciocínio estratégico por trás de cada proposta.",
+    prob2Text: "Evoluímos a forma como você comunica prioridades, trade-offs e o raciocínio estratégico por trás de cada proposta.",
     prob3Title: "“Não sei definir as métricas certas.”",
     prob3Text: "Construímos estruturas de KPIs e métricas que gerem sinal útil e sustentem melhores decisões de produto.",
     prob4Title: "“Não sei estruturar experimentos com clareza.”",
@@ -361,6 +361,23 @@ const translations = {
   }
 };
 
+// Storage access can throw when the browser blocks it (e.g. strict privacy settings).
+function readSavedLanguage() {
+  try {
+    return localStorage.getItem("siteLanguage");
+  } catch {
+    return null;
+  }
+}
+
+function saveLanguage(lang) {
+  try {
+    localStorage.setItem("siteLanguage", lang);
+  } catch {
+    // The choice still applies to this visit; it just isn't remembered.
+  }
+}
+
 function applyLanguage(lang) {
   const selected = translations[lang] || translations.en;
   document.documentElement.lang = lang;
@@ -374,11 +391,11 @@ function applyLanguage(lang) {
   }
 
   document.title = PAGE_TITLES[lang] || PAGE_TITLES.en;
-  localStorage.setItem("siteLanguage", lang);
+  saveLanguage(lang);
 }
 
 const languageSelect = document.getElementById("languageSelect");
-const savedLanguage = localStorage.getItem("siteLanguage") || "en";
+const savedLanguage = readSavedLanguage() || "en";
 
 if (languageSelect) {
   languageSelect.value = savedLanguage;

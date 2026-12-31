@@ -73,7 +73,7 @@ a {
 }
 
 .narrow {
-  width: min(820px, 100%);
+  width: min(820px, calc(100% - (var(--page-gutter) * 2)));
 }
 
 .visually-hidden {
